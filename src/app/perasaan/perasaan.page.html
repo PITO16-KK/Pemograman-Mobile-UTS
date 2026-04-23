@@ -1,0 +1,45 @@
+<ion-content class="bk-page" [fullscreen]="true">
+
+  <div class="bk-header">Perasaanku 💛</div>
+
+  <!-- Emotion result panel -->
+  <div class="emotion-result" *ngIf="selectedEmotion" [ngClass]="selectedEmotion.color">
+    <span class="emotion-big-icon">{{ selectedEmotion.icon }}</span>
+    <span class="emotion-result-text">{{ selectedEmotion.speech }}</span>
+    <div class="emotion-actions">
+      <button class="bk-speak-btn" (click)="speakEmotion()">🔊 Putar</button>
+      <button class="clear-btn" (click)="clearSelection()">✖</button>
+    </div>
+  </div>
+
+  <!-- Emotion grid -->
+  <div class="bk-grid-2">
+    <div
+      *ngFor="let emotion of emotions"
+      class="bk-card {{ emotion.color }} emotion-card"
+      [class.bk-bounce]="bouncing['em_' + emotion.label]"
+      [class.selected-card]="selectedEmotion?.label === emotion.label"
+      (click)="selectEmotion(emotion)">
+      <span class="bk-emoji emotion-emoji">{{ emotion.icon }}</span>
+      <span class="bk-label">{{ emotion.label }}</span>
+    </div>
+  </div>
+
+  <!-- Tips panel -->
+  <div class="tips-panel" *ngIf="selectedEmotion && showTips">
+    <div class="tips-title">💡 Yuk coba ini:</div>
+    <div class="bk-grid-1">
+      <div
+        *ngFor="let tip of selectedEmotion.tips"
+        class="bk-pill blue tip-item"
+        (click)="speakTip(tip)">
+        <span class="tip-icon">{{ tip.icon }}</span>
+        <span class="tip-text">{{ tip.text }}</span>
+        <span class="tip-speak">🔊</span>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+
+<app-bottom-nav></app-bottom-nav>

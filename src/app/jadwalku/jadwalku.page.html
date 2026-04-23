@@ -1,0 +1,92 @@
+<ion-content class="bk-page" [fullscreen]="true">
+
+  <!-- Header -->
+  <div class="jadwal-header">
+    <div class="jadwal-title">📅 Jadwalku</div>
+    <div class="jadwal-time">🕐 {{ currentTime }}</div>
+    <div class="jadwal-progress">
+      <span>✅ {{ getDoneCount() }} / {{ schedule.length }} selesai</span>
+    </div>
+  </div>
+
+  <!-- Next up banner -->
+  <div class="next-banner" *ngIf="nextItem" [ngClass]="nextItem.color">
+    <span class="next-label">Berikutnya:</span>
+    <span class="next-icon">{{ nextItem.icon }}</span>
+    <span class="next-text">{{ nextItem.label }}</span>
+    <span class="next-time">🕐 {{ nextItem.time }}</span>
+    <button class="bk-speak-btn small" (click)="speakItem(nextItem!, $event)">🔊</button>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline">
+    <div
+      *ngFor="let item of schedule"
+      class="timeline-item"
+      [class.done]="item.done"
+      (click)="toggleDone(item)">
+
+      <div class="timeline-time">{{ item.time }}</div>
+
+      <div class="timeline-dot" [ngClass]="item.color">
+        <span *ngIf="!item.done">{{ item.icon }}</span>
+        <span *ngIf="item.done">✅</span>
+      </div>
+
+      <div class="timeline-card bk-card {{ item.color }}" [class.done-card]="item.done">
+        <span class="card-icon">{{ item.icon }}</span>
+        <span class="card-label">{{ item.label }}</span>
+        <div class="card-actions">
+          <button class="bk-speak-btn small" (click)="speakItem(item, $event)">🔊</button>
+          <button class="remove-btn" (click)="removeItem(item.id); $event.stopPropagation()">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom actions -->
+  <div class="jadwal-actions">
+    <button class="bk-pill yellow" (click)="openAddModal()">
+      ➕ Tambah Kegiatan
+    </button>
+    <button class="bk-pill pink" (click)="resetAll()">
+      🔄 Reset Semua
+    </button>
+  </div>
+
+  <!-- Add Modal -->
+  <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-title">➕ Tambah Kegiatan</div>
+
+      <div class="modal-field">
+        <label>Nama Kegiatan</label>
+        <input class="bk-input" type="text" [(ngModel)]="newItemLabel" placeholder="contoh: Minum Obat" />
+      </div>
+
+      <div class="modal-field">
+        <label>Jam</label>
+        <input class="bk-input" type="time" [(ngModel)]="newItemTime" />
+      </div>
+
+      <div class="modal-field">
+        <label>Pilih Ikon</label>
+        <div class="emoji-picker">
+          <span
+            *ngFor="let e of emojiOptions"
+            class="emoji-opt"
+            [class.selected]="newItemIcon === e"
+            (click)="newItemIcon = e">{{ e }}</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="bk-pill green" (click)="saveNewItem()">✅ Simpan</button>
+        <button class="bk-pill pink" (click)="closeAddModal()">❌ Batal</button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+
+<app-bottom-nav></app-bottom-nav>

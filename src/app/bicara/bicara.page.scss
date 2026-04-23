@@ -1,0 +1,117 @@
+.bicara-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  .bk-sentence-bar {
+    flex: 1;
+    min-height: 56px;
+    &.has-text {
+      border-color: var(--color-green-border);
+      background: var(--color-green);
+    }
+    .sentence-text {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-text-dark);
+      font-family: var(--font-main);
+    }
+    .sentence-actions {
+      display: flex;
+      gap: 6px;
+    }
+  }
+}
+
+.bk-back-btn {
+  background: white;
+  border: 2.5px solid var(--color-blue-border);
+  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bk-clear-btn {
+  background: var(--color-pink);
+  border: 2px solid var(--color-pink-border);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.step-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  font-family: var(--font-main);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.intent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+
+  .intent-card {
+    min-height: 160px;
+  }
+  .intent-icon {
+    font-size: 72px;
+    margin-bottom: 8px;
+  }
+}
+
+.mascot-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 40px;
+
+  .hint-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-light);
+    font-family: var(--font-main);
+  }
+}
+
+.speak-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+
+  .bk-speak-big {
+    background: var(--color-blue);
+    border: 3px solid var(--color-blue-border);
+    border-radius: 999px;
+    padding: 18px 40px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    font-family: var(--font-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(91,155,213,0.25);
+    transition: transform 0.15s;
+    &:active { transform: scale(0.95); }
+  }
+}

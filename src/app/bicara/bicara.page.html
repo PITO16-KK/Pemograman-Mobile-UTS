@@ -1,0 +1,67 @@
+<ion-content class="bk-page" [fullscreen]="true">
+
+  <!-- Top bar with back + sentence -->
+  <div class="bicara-topbar">
+    <button class="bk-back-btn" (click)="goBack()" *ngIf="step !== 'intent'">⬅️</button>
+    <button class="bk-back-btn" (click)="goHome()" *ngIf="step === 'intent'">🏠</button>
+
+  </div>
+
+  <!-- STEP 1: Intent -->
+  <div *ngIf="step === 'intent'">
+    <div class="step-title">Aku Mau</div>
+    <div class="intent-grid">
+      <div
+        *ngFor="let intent of intents"
+        class="bk-card {{ intent.color }} intent-card"
+        [class.bk-bounce]="bouncing['intent_' + intent.text]"
+        (click)="selectIntent(intent)">
+        <span class="intent-icon">{{ intent.icon }}</span>
+        <span class="bk-label">{{ intent.label }}</span>
+      </div>
+    </div>
+    <div class="mascot-hint">
+      <span>🐸</span>
+      <span class="hint-text">Pilih "MAU" atau "TIDAK MAU"</span>
+    </div>
+  </div>
+
+  <!-- STEP 2: Category -->
+  <div *ngIf="step === 'category'">
+    <div class="step-title">{{ intentLabel }}...</div>
+    <div class="bk-grid-2">
+      <div
+        *ngFor="let cat of categories"
+        class="bk-card {{ cat.color }}"
+        [class.bk-bounce]="bouncing['cat_' + cat.label]"
+        (click)="selectCategory(cat)">
+        <span class="bk-emoji">{{ cat.icon }}</span>
+        <span class="bk-label">{{ cat.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Items -->
+  <div *ngIf="step === 'items' && selectedCategory">
+    <div class="step-title">{{ intentLabel }} {{ selectedCategory.label }}...</div>
+    <div class="bk-grid-2">
+      <div
+        *ngFor="let item of selectedCategory.items"
+        class="bk-card {{ item.color }}"
+        [class.bk-bounce]="bouncing['item_' + item.label]"
+        (click)="selectItem(item)">
+        <span class="bk-emoji">{{ item.icon }}</span>
+        <span class="bk-label">{{ item.label }}</span>
+      </div>
+    </div>
+
+    <!-- Big speak button -->
+    <div class="speak-section" *ngIf="sentence">
+      <button class="bk-speak-big" (click)="speakSentence()">
+        🔊 Putar Suara
+      </button>
+    </div>
+  </div>
+
+</ion-content>
+

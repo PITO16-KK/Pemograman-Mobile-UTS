@@ -1,0 +1,10 @@
+<nav class="bk-bottom-nav">
+  <a
+    *ngFor="let item of navItems"
+    class="bk-nav-item"
+    [class.active]="isActive(item.route)"
+    (click)="navigate(item.route)">
+    <span class="icon">{{ item.icon }}</span>
+    <span>{{ item.label }}</span>
+  </a>
+</nav>

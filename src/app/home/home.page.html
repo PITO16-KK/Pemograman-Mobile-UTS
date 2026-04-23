@@ -1,0 +1,24 @@
+<ion-content class="bk-page" [fullscreen]="true">
+  <!-- Header / Mascot -->
+  <div class="home-header">
+    <span class="bk-mascot">🐸</span>
+    <div class="home-title">
+      <span class="title-main">BicaraKu</span>
+      <br/>
+      <span class="title-sub">Halo! Mau apa hari ini? 👋</span>
+    </div>
+  </div>
+
+  <!-- Main grid 2x3 -->
+  <div class="bk-grid-2">
+    <div
+      *ngFor="let item of menuItems; let i = index"
+      class="bk-card {{ item.color }}"
+      [class.bk-bounce]="bouncing[i]"
+      (click)="navigate(item, i)">
+      <span class="bk-emoji">{{ item.icon }}</span>
+      <span class="bk-label">{{ item.label }}</span>
+    </div>
+  </div>
+</ion-content>
+

@@ -1,0 +1,17 @@
+{
+  "name": "BicaraKu",
+  "short_name": "BicaraKu",
+  "theme_color": "#F5F0D0",
+  "background_color": "#F5F0D0",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+.emotion-result {
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+  animation: slideDown 0.3s ease;
+
+  &.yellow  { background: var(--color-yellow);  border: 3px solid var(--color-yellow-border); }
+  &.blue    { background: var(--color-blue);    border: 3px solid var(--color-blue-border); }
+  &.pink    { background: var(--color-pink);    border: 3px solid var(--color-pink-border); }
+  &.purple  { background: var(--color-purple);  border: 3px solid var(--color-purple-border); }
+  &.orange  { background: var(--color-orange);  border: 3px solid var(--color-orange-border); }
+  &.green   { background: var(--color-green);   border: 3px solid var(--color-green-border); }
+
+  .emotion-big-icon { font-size: 60px; }
+  .emotion-result-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    font-family: var(--font-main);
+  }
+  .emotion-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+}
+
+.clear-btn {
+  background: white;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  width: 36px; height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.emotion-card {
+  min-height: 130px;
+  .emotion-emoji { font-size: 58px; }
+}
+
+.selected-card {
+  border-width: 4px;
+  transform: scale(1.03);
+}
+
+.tips-panel {
+  margin-top: 20px;
+  animation: slideDown 0.3s ease;
+
+  .tips-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    font-family: var(--font-main);
+    margin-bottom: 12px;
+  }
+
+  .tip-item {
+    padding: 16px 20px;
+    cursor: pointer;
+    &:active { transform: scale(0.97); }
+
+    .tip-icon { font-size: 28px; }
+    .tip-text {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-dark);
+      font-family: var(--font-main);
+    }
+    .tip-speak { font-size: 20px; }
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

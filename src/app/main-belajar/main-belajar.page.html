@@ -1,0 +1,125 @@
+<ion-content class="bk-page" [fullscreen]="true">
+
+  <!-- Feedback toast -->
+  <div class="feedback-toast" *ngIf="showFeedback" [ngClass]="feedbackColor">
+    {{ feedbackMsg }}
+  </div>
+
+  <!-- MENU -->
+  <div *ngIf="activeGame === 'menu'">
+    <div class="bk-header">Main & Belajar 🎮</div>
+    <div class="score-bar">⭐ Skor: {{ score }}</div>
+    <div class="bk-grid-2">
+      <div
+        *ngFor="let game of games"
+        class="bk-card {{ game.color }} game-card"
+        (click)="openGame(game.id)">
+        <span class="bk-emoji">{{ game.icon }}</span>
+        <span class="bk-label">{{ game.label }}</span>
+        <span class="game-desc">{{ game.desc }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR MATCH GAME -->
+  <div *ngIf="activeGame === 'color'">
+    <div class="game-header">
+      <button class="bk-back-btn" (click)="backToMenu()">⬅️</button>
+      <span class="game-title">🎨 Cocokkan Warna</span>
+      <span class="mini-score">⭐{{ score }}</span>
+    </div>
+    <div class="target-box">
+      <div class="target-label">Temukan warna ini:</div>
+      <div class="target-swatch" [style.background]="targetColor.color">
+        <span class="target-name">{{ targetColor.name }}</span>
+      </div>
+    </div>
+    <div class="color-grid">
+      <div
+        *ngFor="let c of shuffledColors"
+        class="color-option"
+        [style.background]="c.color"
+        (click)="guessColor(c)">
+      </div>
+    </div>
+  </div>
+
+  <!-- TEBAK GAMBAR -->
+  <div *ngIf="activeGame === 'tebak'">
+    <div class="game-header">
+      <button class="bk-back-btn" (click)="backToMenu()">⬅️</button>
+      <span class="game-title">🐶 Tebak Gambar</span>
+      <span class="mini-score">⭐{{ score }}</span>
+    </div>
+    <div class="tebak-icon-box">
+      <span class="tebak-big-icon">{{ tebakItems[currentTebakIdx].icon }}</span>
+      <span class="tebak-question">Ini gambar apa? 🤔</span>
+    </div>
+    <div class="bk-grid-2">
+      <div
+        *ngFor="let opt of shuffledOptions"
+        class="bk-card blue tebak-option"
+        [class.correct-answer]="tebakAnswered && opt === tebakItems[currentTebakIdx].label"
+        [class.wrong-answer]="tebakAnswered && opt !== tebakItems[currentTebakIdx].label"
+        (click)="guessTebak(opt)">
+        <span class="bk-label" style="font-size: 20px;">{{ opt }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY CARD -->
+  <div *ngIf="activeGame === 'memory'">
+    <div class="game-header">
+      <button class="bk-back-btn" (click)="backToMenu()">⬅️</button>
+      <span class="game-title">🧠 Memory Card</span>
+      <span class="mini-score">⭐{{ score }}</span>
+    </div>
+    <div class="memory-grid">
+      <div
+        *ngFor="let card of memoryCards"
+        class="memory-card"
+        [class.flipped]="card.flipped || card.matched"
+        [class.matched]="card.matched"
+        (click)="flipCard(card)">
+        <div class="card-front">❓</div>
+        <div class="card-back">{{ card.icon }}</div>
+      </div>
+    </div>
+    <button class="bk-speak-big reset-btn" (click)="initMemoryGame()">🔄 Ulangi</button>
+  </div>
+
+  <!-- DRAG & DROP -->
+  <div *ngIf="activeGame === 'drag'">
+    <div class="game-header">
+      <button class="bk-back-btn" (click)="backToMenu()">⬅️</button>
+      <span class="game-title">🖐️ Susun Gambar</span>
+      <span class="mini-score">⭐{{ score }}</span>
+    </div>
+    <div class="drag-instruction">Sentuh gambar lalu taruh ke kotak!</div>
+    <div class="drag-items-row">
+      <div
+        *ngFor="let item of getUnplacedItems()"
+        class="drag-chip"
+        [class.dragging]="draggingItem?.id === item.id"
+        (click)="startDrag(item)">
+        <span style="font-size: 38px;">{{ item.icon }}</span>
+        <span class="drag-chip-label">{{ item.label }}</span>
+      </div>
+    </div>
+    <div class="drag-slots">
+      <div
+        *ngFor="let slot of dragSlots"
+        class="drag-slot"
+        [class.has-item]="slot.item !== null"
+        [class.active-drop]="draggingItem !== null"
+        (click)="dropToSlot(slot)">
+        <span *ngIf="!slot.item" class="slot-placeholder">{{ slot.label }}</span>
+        <span *ngIf="slot.item" style="font-size: 48px;">{{ slot.item.icon }}</span>
+        <span *ngIf="slot.item" class="drag-chip-label">{{ slot.item.label }}</span>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+
+<app-bottom-nav></app-bottom-nav>

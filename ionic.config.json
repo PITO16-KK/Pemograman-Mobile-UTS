@@ -1,0 +1,7 @@
+{
+  "name": "bicaraku",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
